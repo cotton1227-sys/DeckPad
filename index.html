@@ -5,7 +5,7 @@
 <script>if(new URLSearchParams(location.search).get("t")=="dark")document.documentElement.dataset.theme="dark"</script>
 <title>DeckPad</title>
 <style>
-:root{color-scheme:light;--bg:#ebe9e3;--pn:#f8f7f3;--k1:#fff;--k2:#efede7;--ln:#dcd9d0;--kb:#fff;--tx:#1f2024;--mu:#7b7b82;--ac:#ff5a1f;--acx:#fff;--ac2:#b8390c;--acb:#ff8a5c;--wn:#ff5a1f;--sh:#c9c5b8;--hi:#fff;--hiA:#ffffff70;--well:#dedbd3;--wellsh:#0000002b;--fa:#3b3c42;--fb:#1f2024;--ft:#fff;--ma:#ff8a5c;--mb:#ff5a1f;--lab1:#ff8a5c;--lab2:#ff5a1f;--arm1:#d6d3ca;--arm2:#8d8c93;--arm3:#a5a4ab;--arm4:#2a2b30;--rs:#0003;--ring:#0b0b0f;--psh:0 6px 18px #3a352a14;--ov:#ebe9e3ee;--mg1:#d3cfc4;--mg2:#bfbbaf;--ts:70%;--tl:90%;--fs:55%;--fl:36%}
+:root{color-scheme:light;--bg:#f3f4f6;--pn:#ffffff;--k1:#ffffff;--k2:#f5f6f8;--ln:#e5e7eb;--kb:#ffffff;--tx:#111827;--mu:#6b7280;--ac:#7c3aed;--acx:#ffffff;--ac2:#5b21b6;--acb:#a78bfa;--wn:#7c3aed;--sh:#d1d5db;--hi:#ffffff;--hiA:#ffffff55;--well:#e5e7eb;--wellsh:#0000001a;--fa:#374151;--fb:#111827;--ft:#ffffff;--ma:#fb923c;--mb:#f97316;--lab1:#a78bfa;--lab2:#7c3aed;--arm1:#d1d5db;--arm2:#6b7280;--arm3:#9ca3af;--arm4:#1f2937;--rs:#00000024;--ring:#0b0b0f;--psh:0 6px 18px #1118270f;--ov:#f3f4f6ee;--mg1:#d1d5db;--mg2:#9ca3af;--ts:70%;--tl:90%;--fs:55%;--fl:36%}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0e1120;--pn:#171b2f;--k1:#262c47;--k2:#1c2138;--ln:#2d3558;--kb:#3b4570;--tx:#eef0ff;--mu:#8f98bf;--ac:#9a94ff;--acx:#12122b;--ac2:#4a43a8;--acb:#c3bfff;--wn:#ffb86b;--sh:#070914;--hi:#ffffff14;--hiA:#ffffff55;--well:#0b0e1c;--wellsh:#000a;--fa:#f4f3ff;--fb:#cdc9ff;--ft:#1b1740;--ma:#ffc98f;--mb:#ffa14a;--lab1:#9a94ff;--lab2:#4a43a8;--arm1:#2d3558;--arm2:#8f98bf;--arm3:#c4cae6;--arm4:#eef0ff;--rs:#000b;--psh:none;--ov:#05060fe6;--mg1:#4d5578;--mg2:#3d4464;--ts:30%;--tl:24%;--fs:85%;--fl:78%}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font:16px ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN",-apple-system,sans-serif;overscroll-behavior:none}
@@ -24,10 +24,14 @@ button svg{width:30px;height:30px;fill:currentColor}
 #disc{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#0e0f14 0 2px,#1c1e26 2px 3.5px);animation:sp 3.6s linear infinite;animation-play-state:paused;will-change:transform}
 #np.live #disc{animation-play-state:running}
 @keyframes sp{to{transform:rotate(360deg)}}
-#lab{position:absolute;inset:31%;border-radius:50%;box-shadow:0 0 0 3px var(--ring);background-color:var(--lab2);background-image:linear-gradient(135deg,var(--lab1),var(--lab2));background-size:cover;background-position:center}
-#lab::after{content:"";position:absolute;inset:45%;border-radius:50%;background:var(--pn);box-shadow:0 0 0 2px #0006}
+#lab{position:absolute;inset:21%;border-radius:50%;box-shadow:0 0 0 3px var(--ring);background-color:var(--lab2);background-image:linear-gradient(135deg,var(--lab1),var(--lab2));background-size:cover;background-position:center}
+#lab::after{content:"";position:absolute;inset:46%;border-radius:50%;background:var(--pn);box-shadow:0 0 0 2px #0006}
 #arm{position:absolute;z-index:3;right:-10%;top:-8%;width:46%;height:46%;transform-origin:86% 14%;transform:rotate(-24deg);transition:transform .6s ease;pointer-events:none}
 #np.live #arm{transform:rotate(0)}
+#eq{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:22px;flex:none}
+#eq i{display:block;width:4px;height:100%;border-radius:3px;background:var(--well);transform-origin:bottom;transform:scaleY(.2);transition:transform .3s ease,background .3s ease}
+#np.live #eq i{background:linear-gradient(var(--acb),var(--ac));animation:eq var(--d,.7s) ease-in-out var(--dl,0s) infinite alternate}
+@keyframes eq{0%{transform:scaleY(.2)}45%{transform:scaleY(var(--h1,.75))}75%{transform:scaleY(.35)}100%{transform:scaleY(var(--h2,1))}}
 #nt{flex:none;text-align:center}
 #ti{font-size:24px;font-weight:800;line-height:1.2;letter-spacing:-.01em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 #ti.idle{font-size:20px;font-weight:600;color:var(--mu)}
@@ -85,13 +89,13 @@ button svg{width:30px;height:30px;fill:currentColor}
 #mxh{display:flex;align-items:center;justify-content:space-between;font-size:20px;font-weight:800}#mxh button{height:44px;padding:0 20px}
 #ml{overflow:auto;display:flex;flex-direction:column;gap:12px;padding:4px 2px}
 #st{position:fixed;top:6px;right:16px;color:var(--wn);font-size:13px;font-weight:600;z-index:10}
-@media(orientation:portrait){body{grid-template-columns:minmax(0,1fr) 130px;grid-template-rows:minmax(380px,46%) 1fr}#c3{grid-column:1/-1}}
+@media(orientation:portrait){body{grid-template-columns:minmax(0,1fr) 130px;grid-template-rows:minmax(380px,46%) 1fr}#c3{grid-column:1/-1}#eq{height:16px;gap:4px}}
 </style></head><body>
 <div id="st">接続中…</div>
 <div class="col" id="c1">
  <div class="pn" id="np"><div id="rw"><div id="rec"><div id="disc"><div id="lab"></div></div>
   <svg id="arm" viewBox="0 0 100 100"><circle cx="86" cy="14" r="8" style="fill:var(--arm1)"/><circle cx="86" cy="14" r="3" style="fill:var(--arm2)"/><path d="M86 14L58 66" style="stroke:var(--arm3)" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M58 66l-5 10" style="stroke:var(--arm4)" stroke-width="7" stroke-linecap="round" fill="none"/></svg>
- </div></div><div id="nt"><div id="ti" class="idle">再生中のメディアなし</div><div id="ar"></div></div></div>
+ </div></div><div id="eq" aria-hidden="true"></div><div id="nt"><div id="ti" class="idle">再生中のメディアなし</div><div id="ar"></div></div></div>
  <div id="tr"><button data-m="prev" data-ic="prev"></button><button data-m="play" id="pl" data-ic="play"></button><button data-m="next" data-ic="next"></button></div>
 </div>
 <div class="col" id="c2"><div id="vp"><div id="vf"></div><span id="vn">0</span><button id="mu" data-ic="vol"></button></div></div>
@@ -223,5 +227,6 @@ async function wl(){try{await navigator.wakeLock.request("screen")}catch(e){}}
 document.addEventListener("visibilitychange",()=>document.visibilityState=="visible"&&wl());
 document.querySelectorAll("[data-li]").forEach(b=>b.insertAdjacentHTML("afterbegin",lic(b.dataset.li)));
 document.querySelectorAll("[data-ic]").forEach(b=>b.innerHTML=IC[b.dataset.ic]);
+$("eq").innerHTML=[[.55,.32,.62,.45],[.78,.48,.88,.72],[.62,.25,.95,.58],[.88,.62,.78,.92],[.58,.15,.98,.68],[.72,.42,.85,1],[.64,.28,.96,.74],[.82,.55,.88,.94],[.56,.18,.92,.66],[.74,.45,.86,.82],[.60,.22,.78,.54],[.84,.58,.68,.48],[.66,.35,.55,.38],[.52,.12,.45,.32]].map(([d,dl,h1,h2])=>`<i style="--d:${d}s;--dl:-${dl}s;--h1:${h1};--h2:${h2}"></i>`).join("");
 wl();conn();
 </script></body></html>
