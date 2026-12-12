@@ -539,9 +539,13 @@ static class Program
         var auto = new System.Windows.Forms.ToolStripMenuItem("ログオン時に自動起動") { Checked = GetAuto(), CheckOnClick = true };
         auto.CheckedChanged += (_, _) => SetAuto(auto.Checked);
         menu.Items.Add(auto);
+        using var iconStream = typeof(Program).Assembly.GetManifestResourceStream("DeckPad.app.ico");
+        using var appIcon = iconStream != null
+            ? new System.Drawing.Icon(iconStream)
+            : (Environment.ProcessPath != null ? System.Drawing.Icon.ExtractAssociatedIcon(Environment.ProcessPath) : null);
         var tray = new System.Windows.Forms.NotifyIcon
         {
-            Icon = System.Drawing.SystemIcons.Application, Text = "DeckPad", Visible = true, ContextMenuStrip = menu
+            Icon = appIcon ?? System.Drawing.SystemIcons.Application, Text = "DeckPad", Visible = true, ContextMenuStrip = menu
         };
         menu.Items.Add("終了", null, (_, _) => { tray.Visible = false; System.Windows.Forms.Application.Exit(); });
         System.Windows.Forms.Application.Run();
