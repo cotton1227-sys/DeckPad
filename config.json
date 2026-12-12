@@ -1,0 +1,15 @@
+{
+  "port": 8765,
+  "token": "changeme",
+  "svv": "C:\\tools\\SoundVolumeView.exe",
+  "devices": [
+    {"label": "スピーカー", "name": "Speakers"},
+    {"label": "ヘッドホン", "name": "Headphones"}
+  ],
+  "buttons": [
+    {"label": "マイクミュート", "icon": "mic-off", "type": "keys", "value": "ctrl+shift+m"},
+    {"label": "録画", "icon": "circle-dot", "type": "keys", "value": "ctrl+shift+r"},
+    {"label": "スクショ", "icon": "camera", "type": "keys", "value": "win+shift+s"},
+    {"label": "電卓", "icon": "calculator", "type": "run", "value": "calc.exe"}
+  ]
+}
